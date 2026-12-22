@@ -1,0 +1,63 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "桌面集合",
+  "version": "0.1.0",
+  "identifier": "com.docklet.desktopfolders",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "桌面集合",
+        "width": 760,
+        "height": 620,
+        "minWidth": 640,
+        "minHeight": 480,
+        "x": 320,
+        "y": 180,
+        "decorations": true,
+        "transparent": false,
+        "backgroundColor": "#141720",
+        "shadow": true,
+        "alwaysOnTop": false,
+        "skipTaskbar": false,
+        "resizable": true,
+        "visible": false,
+        "focus": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "SimpChinese",
+          "English"
+        ],
+        "displayLanguageSelector": false
+      }
+    },
+    "shortDescription": "把桌面上的程序收进几张集合卡片",
+    "longDescription": "桌面集合：每张卡片左边露两个最常用的程序，第三格是全部；鼠标停上去展开完整列表。卡片只存在于桌面上，位于所有普通窗口之下，不遮挡任何应用。"
+  }
+}

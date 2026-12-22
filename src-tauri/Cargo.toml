@@ -1,0 +1,65 @@
+[package]
+name = "docklet-app"
+version = "0.1.0"
+description = "Windows 动态桌面文件夹组件"
+authors = ["Docklet"]
+edition = "2024"
+
+[lib]
+name = "docklet_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+# Release builds serve the embedded frontend (`frontendDist`) instead of `build.devUrl`.
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "6"
+base64 = "0.22"
+image = { version = "0.25", default-features = false, features = ["png"] }
+tauri-plugin-dialog = "2.8.4"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_DirectComposition",
+    "Win32_System_Com",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+    "Win32_System_DataExchange",
+    "Win32_System_Memory",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Registry",
+    "Win32_System_SystemServices",
+    "Win32_System_Ole",
+    "Win32_Security",
+] }
+
+# `ICoreWebView2Controller4` is what re-enables external file drops. Tauri switches them off when
+# it installs its own drag-drop handler, so without this the page never sees a drop from Explorer.
+# The version must match the one wry already resolved, or the COM types are distinct and the cast
+# fails at runtime.
+webview2-com = "0.39"
+# The  macro emits  paths, so the crate has to be nameable here.
+windows-core = "0.62"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true
